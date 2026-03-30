@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-primary: hsl(var(--primary));
+  --color-secondary: hsl(var(--secondary));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-destructive: hsl(var(--destructive));
+
+  --font-sans: 'Fira Code', 'Cascadia Code', Consolas, monospace;
+  --font-display: 'Fira Code', 'Cascadia Code', Consolas, monospace;
+}
+
+:root {
+  --background: 0 0% 5%;        /* #0D0D0D */
+  --foreground: 0 0% 85%;       /* #D9D9D9 */
+  --card: 0 0% 7%;              /* slightly lighter panel */
+  --primary: 120 100% 50%;      /* #00FF00 */
+  --secondary: 180 100% 50%;    /* #00FFFF */
+  --muted: 0 0% 12%;
+  --muted-foreground: 0 0% 45%;
+  --border: 0 0% 18%;           /* #2E2E2E */
+  --destructive: 0 100% 50%;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    background-color: #0D0D0D;
+    background-image: none;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .console-panel {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: 0;
+    font-family: 'Fira Code', monospace;
+  }
+  .console-panel::before {
+    content: '';
+    display: block;
+    height: 2px;
+    background: linear-gradient(90deg, #00FF00 0%, #00FFFF 100%);
+  }
+
+  .console-header {
+    background: #1A1A1A;
+    border-bottom: 1px solid hsl(var(--border));
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Fira Code', monospace;
+    font-size: 11px;
+    color: hsl(var(--muted-foreground));
+    user-select: none;
+  }
+  .console-header::before {
+    content: '● ● ●';
+    color: #555;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-right: 8px;
+  }
+
+  .text-green { color: #00FF00; }
+  .text-cyan { color: #00FFFF; }
+  .text-console { font-family: 'Fira Code', monospace; }
+
+  .console-input {
+    background: #000;
+    border: 1px solid #333;
+    border-radius: 0;
+    color: #D9D9D9;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    padding: 10px 14px;
+    width: 100%;
+    outline: none;
+  }
+  .console-input:focus { border-color: #00FF00; box-shadow: 0 0 0 1px #00FF0033; }
+
+  .console-btn {
+    background: transparent;
+    border: 1px solid #00FF00;
+    color: #00FF00;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border-radius: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .console-btn:hover { background: #00FF00; color: #000; }
+
+  .console-btn-primary {
+    background: #00FF00;
+    border: 1px solid #00FF00;
+    color: #000;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 12px 28px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border-radius: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .console-btn-primary:hover { background: #00CC00; box-shadow: 0 0 20px #00FF0044; }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+  .cursor-blink::after {
+    content: '▮';
+    color: #00FF00;
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+  }
+
+  .scanline {
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+    pointer-events: none;
+  }
+
+  /* ── Telegram Mini App layout ────────────────────────── */
+
+  /* --tg-vh is set by useTelegram hook via viewportStableHeight */
+  :root {
+    --tg-vh: 100dvh;
+  }
+
+  .tma-root {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    width: 100%;
+    height: var(--tg-vh, 100dvh);
+    max-height: var(--tg-vh, 100dvh);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .tma-scroll {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 4px);
+  }
+
+  .tma-bottom-nav {
+    padding-bottom: env(safe-area-inset-bottom, 4px);
+  }
+
+  /* ── Scrollbar ────────────────────────────────────────── */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-none;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-white/20;
+  }
+}
