@@ -1,0 +1,12 @@
+[build]
+  base = "."
+  command = "pnpm install && pnpm --filter @workspace/web-app run build"
+  publish = "artifacts/web-app/dist/public"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
