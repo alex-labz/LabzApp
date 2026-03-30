@@ -57,7 +57,7 @@ export default function Home() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="text-lg md:text-xl text-[#666] mb-10 max-w-2xl md:mx-auto leading-relaxed font-mono"
             >
-              We build an AI-powered crypto marketing intelligence layer that helps projects identify, analyze, and optimize KOL-driven campaigns using on-chain and social media data.
+              We build an AI-powered crypto media intelligence layer that helps projects identify, analyze, and optimize KOL-driven InfoFi, SocialFi, Affiliate and other campaigns using on-chain and social media data.
             </motion.p>
 
             <motion.div
@@ -89,7 +89,7 @@ export default function Home() {
       <section className="py-24 relative border-t border-[#2E2E2E]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-xl font-mono text-[#D9D9D9] mb-2">┌─ SERVICES ────────────────────────────────────┐</h2>
-          <p className="text-left text-[#666] mb-12 max-w-2xl font-mono text-sm">A full-spectrum Web3 marketing intelligence suite built for projects that demand excellence.</p>
+          <p className="text-left text-[#666] mb-12 max-w-2xl font-mono text-sm">A full-spectrum Web3 media intelligence suite built for projects that demand excellence.</p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
