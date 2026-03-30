@@ -37,7 +37,7 @@ export default function Home() {
               className="flex md:justify-center"
             >
               <div className="inline-flex items-center gap-2 text-xs font-bold text-[#00FF00] tracking-widest uppercase mb-8 text-console">
-                <span className="text-[#555]">[</span> POWERING WEB3 GROWTH <span className="text-[#555]">]</span>
+                <span className="text-[#555]">[</span> LAUNCH. SCALE. GROWTH. <span className="text-[#555]">]</span>
               </div>
             </motion.div>
 
@@ -47,7 +47,7 @@ export default function Home() {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="text-5xl md:text-7xl lg:text-8xl font-black font-display tracking-tight leading-[1.15] mb-6 text-[#D9D9D9]"
             >
-              The #1 InfoFi <br className="hidden md:block" />
+              The first M2B <br className="hidden md:block" />
               <span className="text-[#00FF00]">LAYER</span> Agency.<span className="cursor-blink" />
             </motion.h1>
 
